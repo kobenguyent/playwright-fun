@@ -8,22 +8,27 @@ import { devices } from '@playwright/test';
 // require('dotenv').config();
 
 /**
-* Report Portal
-*/
+ * Report Portal — only enabled when RP_TOKEN is provided.
+ * https://github.com/reportportal/agent-js-playwright
+ */
 const RPconfig = {
   token: process.env.RP_TOKEN,
   endpoint: 'https://demo.reportportal.io/api/v1',
   project: 'peterngtr_personal',
   launch: 'peterngtr_TEST_EXAMPLE',
   description: 'Your launch description',
-  includeTestSteps: true
-}
+  includeTestSteps: true,
+};
+
+const reporters: PlaywrightTestConfig['reporter'] = process.env.RP_TOKEN
+  ? [['@reportportal/agent-js-playwright', RPconfig], ['html']]
+  : [['html'], ['list']];
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 const config: PlaywrightTestConfig = {
-  reporter: [['@reportportal/agent-js-playwright', RPconfig], ['html']],
+  reporter: reporters,
   testDir: './tests',
   /* Maximum time one test can run for. */
   timeout: 30 * 1000,
@@ -32,7 +37,7 @@ const config: PlaywrightTestConfig = {
      * Maximum time expect() should wait for the condition to be met.
      * For example in `await expect(locator).toHaveText();`
      */
-    timeout: 5000
+    timeout: 5000,
   },
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -42,17 +47,19 @@ const config: PlaywrightTestConfig = {
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  //reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    /* Maximum time each action such as `click()` can take. Defaults to 0 (no limit). */
-    actionTimeout: 0,
+    /* Maximum time each action such as `click()` can take. */
+    actionTimeout: 10 * 1000,
     /* Base URL to use in actions like `await page.goto('/')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    /* Capture screenshot on test failure. */
+    screenshot: 'only-on-failure',
+    /* Record video on first retry. */
+    video: 'on-first-retry',
   },
 
   /* Configure projects for major browsers */

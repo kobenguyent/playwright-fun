@@ -23,7 +23,9 @@ const RPconfig = {
  * See https://playwright.dev/docs/test-configuration.
  */
 const config: PlaywrightTestConfig = {
-  reporter: [['@reportportal/agent-js-playwright', RPconfig], ['html']],
+  reporter: process.env.RP_TOKEN
+    ? [['@reportportal/agent-js-playwright', RPconfig], ['html']]
+    : [['list'], ['html', { open: 'never' }]],
   testDir: './tests',
   /* Maximum time one test can run for. */
   timeout: 30 * 1000,

@@ -4,13 +4,16 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test":"playwright test"
+    "test": "playwright test"
   },
-  "keywords": ["playwright", "reportportal"],
+  "keywords": [
+    "playwright",
+    "reportportal"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.26.0",
-    "@reportportal/agent-js-playwright": "^5.0.7"
+    "@playwright/test": "^1.65.2",
+    "@reportportal/agent-js-playwright": "^5.5.0"
   }
 }
